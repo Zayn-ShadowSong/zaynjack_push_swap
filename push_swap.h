@@ -1,0 +1,70 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   push_swap.h                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: kythu <kythu@student.42.fr>                +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/04 16:33:01 by kythu             #+#    #+#             */
+/*   Updated: 2026/12/05 00:59:11 by kythu            ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#ifndef PUSH_SWAP_H
+# define PUSH_SWAP_H
+
+#include<stdlib.h>
+
+typedef enum e_op
+{
+	OP_SA,
+	OP_SB,
+	OP_SS,
+	OP_PA,
+	OP_PB,
+	OP_RA,
+	OP_RB,
+	OP_RR,
+	OP_RRA,
+	OP_RRB,
+	OP_RRR,
+	OP_COUNT
+}	t_op;
+
+typedef struct s_node
+{
+	int				value;
+	int				rank;
+	struct s_node	*next;
+	struct s_node	*prev;
+}	t_node;
+
+typedef struct s_stack
+{
+	t_node	*top;
+	t_node	*bottom;
+	int		size;
+}	t_stack;
+
+typedef struct s_ctx
+{
+	t_stack	a;
+	t_stack	b;
+	int		ops[OP_COUNT];
+	int		total;
+}	t_ctx;
+
+void	log_op(t_ctx *c, t_op op, const char *name);
+void	sa(t_ctx *c);
+void	sb(t_ctx *c);
+void	ss(t_ctx *c);
+void	pa(t_ctx *c);
+void	pb(t_ctx *c);
+void	ra(t_ctx *c);
+void	rb(t_ctx *c);
+void	rr(t_ctx *c);
+void	rra(t_ctx *c);
+void	rrb(t_ctx *c);
+void	rrr(t_ctx *c);
+
+#endif
