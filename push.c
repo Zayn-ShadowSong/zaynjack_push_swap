@@ -66,8 +66,6 @@ void	pb(t_ctx *c)
 	log_op(c, OP_PB, "pb");
 }
 
-
-
 // static t_node	*detach_top(t_stack *s)
 // {
 // 	t_node	*node;

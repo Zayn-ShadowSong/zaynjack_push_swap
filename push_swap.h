@@ -42,6 +42,42 @@ typedef struct s_ctx
 	int		total;
 }	t_ctx;
 
+typedef enum estrategy
+{
+	START_ADAPTIVE,
+	START_SIMPLE,
+	START_MEDIUM,
+	START_COMPLEX
+}	t_strategy;
+
+typedef struct s_opts
+{
+	t_strategy	strategy;
+	int			bench;
+	int			start;
+	const char	*name;
+	const char	*complexity;
+}	t_opts;
+
+// parse.c
+void	parse_args(t_ctx *c, int argc, char **argv,int start);
+int		has_duplicate(t_stack *s);
+
+// parse_utiles.c
+int		ft_atoi_check(const char *str, int *out);
+int		ft_strcmp(const char *a, const char *b);
+void	exit_error(t_ctx *c);
+
+// stack_utiles.c
+void	init_stack(t_ctx *c);
+int		stack_add_back(t_stack *s, int value);
+int		is_sorted(t_stack *s);
+void	free_stack(t_stack *s);
+void	free_ctx(t_ctx *c);
+
+// rank.c
+void	assign_ranks(t_stack *s);
+
 void	log_op(t_ctx *c, t_op op, const char *name);
 
 void	sa(t_ctx *c);
