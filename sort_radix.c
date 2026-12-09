@@ -6,11 +6,11 @@
 /*   By: kythu <kythu@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 14:52:11 by kythu             #+#    #+#             */
-/*   Updated: 2026/12/05 15:28:35 by kythu            ###   ########.fr       */
+/*   Updated: 2026/12/09 22:24:26 by kythu            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include"push_swap.h"
+#include "push_swap.h"
 
 static int	max_bits(int size)
 {

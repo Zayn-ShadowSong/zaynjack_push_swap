@@ -66,4 +66,3 @@ void	simple_sort(t_ctx *c)
 	while (c->b.size > 0)
 		pa(c);
 }
-

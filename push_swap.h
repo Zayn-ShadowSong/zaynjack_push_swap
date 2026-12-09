@@ -1,7 +1,19 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   push_swap.h                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: kythu <kythu@student.42.fr>                +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/09 19:33:23 by kythu             #+#    #+#             */
+/*   Updated: 2026/12/09 19:33:23 by kythu            ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
-#include <stdlib.h>
+# include <stdlib.h>
 
 typedef enum e_op
 {
@@ -63,7 +75,6 @@ void	simple_sort(t_ctx *c);
 void	chunk_sort(t_ctx *c);
 
 #endif
-
 
 // #ifndef PUSH_SWAP_H
 // # define PUSH_SWAP_H

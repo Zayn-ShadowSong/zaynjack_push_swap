@@ -119,4 +119,3 @@ void	chunk_sort(t_ctx *c)
 		end = start - 1;
 	}
 }
-
