@@ -52,6 +52,9 @@ typedef struct s_ctx
 	t_stack	b;
 	int		ops[OP_COUNT];
 	int		total;
+	double		disorder;
+	const char	*strategy_name;
+	const char	*complexity;
 }	t_ctx;
 
 void	log_op(t_ctx *c, t_op op, const char *name);
@@ -73,6 +76,9 @@ void	rrr(t_ctx *c);
 
 void	simple_sort(t_ctx *c);
 void	chunk_sort(t_ctx *c);
+double	compute_disorder(t_stack *s);
+void	sort_adaptive(t_ctx *c);
+void	sort_radix(t_ctx *c);
 
 #endif
 
