@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bmin-nai <bmin-nai@student.42.fr>          +#+  +:+       +#+        */
+/*   By: kythu <kythu@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 03:46:21 by bmin-nai          #+#    #+#             */
-/*   Updated: 2026/12/10 04:44:27 by bmin-nai         ###   ########.fr       */
+/*   Updated: 2026/12/10 11:13:48 by kythu            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,6 @@ int	main(int argc, char **argv)
 {
 	t_ctx	c;
 	t_opts	o;
-	double	disorder;
 
 	if (argc < 2)
 		return (0);
@@ -63,10 +62,10 @@ int	main(int argc, char **argv)
 		return (0);
 	parse_args(&c, argc, argv, o.start);
 	assign_ranks(&c.a);
-	disorder = compute_disorder(&c.a);
-	run_strategy(&c, &o, disorder);
+	c.disorder = compute_disorder(&c.a);
+	run_strategy(&c, &o);
 	if (o.bench)
-		print_bench(&c, &o, disorder);
+		print_bench(&c);
 	free_ctx(&c);
 	return (0);
 }

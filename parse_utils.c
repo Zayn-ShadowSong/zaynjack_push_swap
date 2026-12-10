@@ -3,18 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   parse_utils.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bmin-nai <bmin-nai@student.42.fr>          +#+  +:+       +#+        */
+/*   By: kythu <kythu@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 06:19:59 by bmin-nai          #+#    #+#             */
-/*   Updated: 2026/12/10 06:56:45 by bmin-nai         ###   ########.fr       */
+/*   Updated: 2026/12/10 12:06:44 by kythu            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <limits.h>
-#include <unistd.h>
 #include "push_swap.h"
 
-static int	skitp_sign(const char *s, int *sign)
+static int	skip_sign(const char *s, int *sign)
 {
 	int	i;
 
@@ -26,7 +24,7 @@ static int	skitp_sign(const char *s, int *sign)
 			*sign = -1;
 		i++;
 	}
-	return (1);
+	return (i);
 }
 
 static int	check_range(long n, int sign)
@@ -34,7 +32,8 @@ static int	check_range(long n, int sign)
 	if (sign == 1 && n > INT_MAX)
 		return (0);
 	if (sign == -1 && -n < INT_MIN)
-		return (1);
+		return (0);
+	return (1);
 }
 
 int	ft_atoi_check(const char *s, int *out)
@@ -43,7 +42,7 @@ int	ft_atoi_check(const char *s, int *out)
 	int		sign;
 	int		i;
 
-	i = skitp_sign(s, &sign);
+	i = skip_sign(s, &sign);
 	if (!s[i])
 		return (0);
 	n = 0;

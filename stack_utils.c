@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   stack_utils.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bmin-nai <bmin-nai@student.42.fr>          +#+  +:+       +#+        */
+/*   By: kythu <kythu@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 06:37:37 by bmin-nai          #+#    #+#             */
-/*   Updated: 2026/12/10 06:48:18 by bmin-nai         ###   ########.fr       */
+/*   Updated: 2026/12/10 12:11:58 by kythu            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,13 +22,16 @@ void	init_ctx(t_ctx *c)
 	c->b.top = NULL;
 	c->b.bottom = NULL;
 	c->b.size = 0;
+	c->disorder = 0.0;
+	c->strategy_name = "Null";
+	c->complexity = "Null";
 	i = 0;
 	while (i < OP_COUNT)
 		c->ops[i++] = 0;
 	c->total = 0;
 }
 
-int	atack_add_back(t_stack *s, int value)
+int	stack_add_back(t_stack *s, int value)
 {
 	t_node	*node;
 

@@ -14,6 +14,8 @@
 # define PUSH_SWAP_H
 
 # include <stdlib.h>
+# include <unistd.h>
+# include <limits.h>
 
 typedef enum e_op
 {
@@ -84,7 +86,7 @@ int		ft_strcmp(const char *a, const char *b);
 void	exit_error(t_ctx *c);
 
 // stack_utiles.c
-void	init_stack(t_ctx *c);
+void	init_ctx(t_ctx *c);
 int		stack_add_back(t_stack *s, int value);
 int		is_sorted(t_stack *s);
 void	free_stack(t_stack *s);
@@ -93,7 +95,13 @@ void	free_ctx(t_ctx *c);
 // rank.c
 void	assign_ranks(t_stack *s);
 
+// output.c
 void	log_op(t_ctx *c, t_op op, const char *name);
+const char	*op_name(t_op op);
+void		put_str(int fd, const char *s);
+void		put_nbr(int fd, long n);
+void		put_percent(int fd, double d);
+void		print_bench(t_ctx *c);
 
 void	sa(t_ctx *c);
 void	sb(t_ctx *c);
@@ -115,6 +123,8 @@ void	chunk_sort(t_ctx *c);
 double	compute_disorder(t_stack *s);
 void	sort_adaptive(t_ctx *c);
 void	sort_radix(t_ctx *c);
+void	run_strategy(t_ctx *c, t_opts *o);
+
 
 #endif
 
