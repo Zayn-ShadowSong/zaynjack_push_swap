@@ -6,7 +6,7 @@
 /*   By: kythu <kythu@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 06:19:59 by bmin-nai          #+#    #+#             */
-/*   Updated: 2026/12/10 12:06:44 by kythu            ###   ########.fr       */
+/*   Updated: 2026/12/11 17:31:28 by kythu            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ static int	check_range(long n, int sign)
 {
 	if (sign == 1 && n > INT_MAX)
 		return (0);
-	if (sign == -1 && -n < INT_MIN)
+	if (sign == -1 && - n < INT_MIN)
 		return (0);
 	return (1);
 }

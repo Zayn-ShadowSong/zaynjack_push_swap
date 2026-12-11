@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bmin-nai <bmin-nai@student.42.fr>          +#+  +:+       +#+        */
+/*   By: kythu <kythu@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 04:45:01 by bmin-nai          #+#    #+#             */
-/*   Updated: 2026/12/10 06:20:31 by bmin-nai         ###   ########.fr       */
+/*   Updated: 2026/12/11 17:31:59 by kythu            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ int	has_duplicate(t_stack *s)
 		while (j)
 		{
 			if (i->value == j->value)
-			return (1);
+				return (1);
 			j = j->next;
 		}
 		i = i->next;

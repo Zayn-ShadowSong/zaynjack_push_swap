@@ -6,7 +6,7 @@
 /*   By: kythu <kythu@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 10:30:08 by kythu             #+#    #+#             */
-/*   Updated: 2026/12/10 10:52:55 by kythu            ###   ########.fr       */
+/*   Updated: 2026/12/11 17:33:35 by kythu            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,10 +16,11 @@ const char	*op_name(t_op op)
 {
 	static const char	*names[OP_COUNT] = {"sa", "sb", "ss", "pa", "pb",
 		"ra", "rb", "rr", "rra", "rrb", "rrr",};
+
 	return (names[op]);
 }
 
-void	put_str(int	fd, const char *s)
+void	put_str(int fd, const char *s)
 {
 	int	len;
 

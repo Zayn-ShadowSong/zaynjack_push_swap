@@ -6,7 +6,7 @@
 /*   By: kythu <kythu@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 12:16:04 by kythu             #+#    #+#             */
-/*   Updated: 2026/12/10 12:24:07 by kythu            ###   ########.fr       */
+/*   Updated: 2026/12/11 17:27:14 by kythu            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 static void	set_info(t_ctx *c, const char *name, const char *cx)
 {
 	c->strategy_name = name;
-	c->complexity =cx;
+	c->complexity = cx;
 }
 
 void	run_strategy(t_ctx *c, t_opts *o)
