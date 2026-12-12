@@ -56,7 +56,7 @@ static void	bring_min_top(t_ctx *c)
 
 void	simple_sort(t_ctx *c)
 {
-	if (!c || c->a.size < 2)
+	if (!c || c->a.size < 2 || is_sorted(&c->a))
 		return ;
 	while (c->a.size > 1)
 	{

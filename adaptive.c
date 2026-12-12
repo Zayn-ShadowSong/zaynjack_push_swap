@@ -6,7 +6,7 @@
 /*   By: kythu <kythu@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 06:17:12 by kythu             #+#    #+#             */
-/*   Updated: 2026/12/11 17:33:45 by kythu            ###   ########.fr       */
+/*   Updated: 2026/12/12 11:28:04 by kythu            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,9 @@
 void	sort_adaptive(t_ctx *c)
 {
 	c->strategy_name = "Adaptive";
-	if (c->disorder < 0.2)
+	if (c->a.size <= 5)
+		sort_small(c);
+	else if (c->disorder < 0.2)
 	{
 		c->complexity = "O(n^2)";
 		simple_sort(c);

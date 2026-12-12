@@ -6,7 +6,7 @@
 /*   By: kythu <kythu@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 12:16:04 by kythu             #+#    #+#             */
-/*   Updated: 2026/12/11 17:27:14 by kythu            ###   ########.fr       */
+/*   Updated: 2026/12/12 05:47:34 by kythu            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ void	run_strategy(t_ctx *c, t_opts *o)
 {
 	if (o->strategy == START_SIMPLE)
 	{
-		set_info(c, "simple", "O(n^2)");
+		set_info(c, "Simple", "O(n^2)");
 		simple_sort(c);
 	}
 	else if (o->strategy == START_MEDIUM)

@@ -30,7 +30,7 @@ static void	push_chunk(t_ctx *c, int start, int end, int count)
 	}
 }
 
-static int	find_max_pos(t_stack *s, int count)
+static int	find_max_pos(t_stack *s)
 {
 	t_node	*current;
 	int		max;
@@ -41,7 +41,7 @@ static int	find_max_pos(t_stack *s, int count)
 	max = current->rank;
 	pos = 0;
 	max_pos = 0;
-	while (pos < count)
+	while (current)
 	{
 		if (current->rank > max)
 		{
@@ -54,33 +54,26 @@ static int	find_max_pos(t_stack *s, int count)
 	return (max_pos);
 }
 
-static void	move_max_to_a(t_ctx *c, int count)
+
+static void	push_all_back(t_ctx *c)
 {
 	int	pos;
-	int	i;
 
-	pos = find_max_pos(&c->b, count);
-	i = 0;
-	while (i < pos)
+	while (c->b.size > 0)
 	{
-		rb(c);
-		i++;
-	}
-	pa(c);
-	i = 0;
-	while (i < pos)
-	{
-		rrb(c);
-		i++;
-	}
-}
-
-static void	sort_chunk(t_ctx *c, int count)
-{
-	while (count > 0)
-	{
-		move_max_to_a(c, count);
-		count--;
+		pos = find_max_pos(&c->b);
+		if (pos <= c->b.size / 2)
+		{
+			while (pos-- > 0)
+				rb(c);
+		}
+		else
+		{
+			pos = c->b.size - pos;
+			while (pos-- > 0)
+				rrb(c);
+		}
+		pa(c);
 	}
 }
 
@@ -90,9 +83,8 @@ void	chunk_sort(t_ctx *c)
 	int	chunk_size;
 	int	start;
 	int	end;
-	int	count;
 
-	if (!c || c->a.size < 2)
+	if (!c || c->a.size < 2 || is_sorted(&c->a))
 		return ;
 	size = c->a.size;
 	chunk_size = 1;
@@ -104,18 +96,8 @@ void	chunk_sort(t_ctx *c)
 		end = start + chunk_size - 1;
 		if (end >= size)
 			end = size - 1;
-		count = end - start + 1;
-		push_chunk(c, start, end, count);
+		push_chunk(c, start, end, end - start + 1);
 		start = end + 1;
 	}
-	end = size - 1;
-	while (end >= 0)
-	{
-		start = end - chunk_size + 1;
-		if (start < 0)
-			start = 0;
-		count = end - start + 1;
-		sort_chunk(c, count);
-		end = start - 1;
-	}
+	push_all_back(c);
 }

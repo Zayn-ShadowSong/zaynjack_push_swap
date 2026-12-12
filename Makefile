@@ -6,7 +6,7 @@
 #    By: kythu <kythu@student.42.fr>                +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/22 23:47:10 by kythu             #+#    #+#              #
-#    Updated: 2026/12/10 12:43:08 by kythu            ###   ########.fr        #
+#    Updated: 2026/12/12 01:55:03 by kythu            ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -18,7 +18,7 @@ CFLAGS = -Wall -Wextra -Werror
 
 SRCS	= adaptive.c bench.c bench_utils.c disorder.c log_op.c main.c \
 		medium.c parse.c parse_utils.c push.c rank.c reverse_rotate.c \
-		rotate.c run.c simple.c sort_radix.c stack_utils.c swap.c
+		rotate.c run.c simple.c sort_radix.c stack_utils.c swap.c sort_small.c
 
 OBJS = $(SRCS:.c=.o)
 

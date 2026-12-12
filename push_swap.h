@@ -59,7 +59,7 @@ typedef struct s_ctx
 	const char	*complexity;
 }	t_ctx;
 
-typedef enum estrategy
+typedef enum e_strategy
 {
 	START_ADAPTIVE,
 	START_SIMPLE,
@@ -103,6 +103,7 @@ void		put_nbr(int fd, long n);
 void		put_percent(int fd, double d);
 void		print_bench(t_ctx *c);
 
+// operations
 void		sa(t_ctx *c);
 void		sb(t_ctx *c);
 void		ss(t_ctx *c);
@@ -123,6 +124,7 @@ void		chunk_sort(t_ctx *c);
 double		compute_disorder(t_stack *s);
 void		sort_adaptive(t_ctx *c);
 void		sort_radix(t_ctx *c);
+void		sort_small(t_ctx *c);
 void		run_strategy(t_ctx *c, t_opts *o);
 
 #endif

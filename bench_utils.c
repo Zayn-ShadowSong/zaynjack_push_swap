@@ -6,7 +6,7 @@
 /*   By: kythu <kythu@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 10:30:08 by kythu             #+#    #+#             */
-/*   Updated: 2026/12/11 17:33:35 by kythu            ###   ########.fr       */
+/*   Updated: 2026/12/12 05:36:43 by kythu            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,11 +44,11 @@ void	put_percent(int fd, double d)
 {
 	long	x;
 
-	x = (long)(d * 10000 +0.5);
+	x = (long)(d * 10000 + 0.5);
 	put_nbr(fd, x / 100);
 	put_str(fd, ".");
 	if (x % 100 < 10)
-		put_str (fd, "0");
+		put_str(fd, "0");
 	put_nbr(fd, x % 100);
 	put_str(fd, "%");
 }
