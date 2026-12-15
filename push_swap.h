@@ -127,6 +127,8 @@ void		sort_radix(t_ctx *c);
 void		sort_small(t_ctx *c);
 void		run_strategy(t_ctx *c, t_opts *o);
 
+int			parse_flags(int argc, char **argv, t_opts *o);
+int			is_flag(const char *s);
 #endif
 
 // #ifndef PUSH_SWAP_H
