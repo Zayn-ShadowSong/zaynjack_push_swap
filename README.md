@@ -1,4 +1,4 @@
-*This activity has been created as part of the 42 curriculum by kythu, bmin-nai.*
+*This project has been created as part of the 42 curriculum by kythu, bmin-nai.*
 
 # push_swap
 
@@ -8,7 +8,7 @@
 (`sa sb ss pa pb ra rb rr rra rrb rrr`). The program prints the sequence of operations that sorts stack `a`
 (smallest number on top, stack `b` empty at the end) and tries to keep that sequence as short as possible.
 
-The goal of the activity is to experience algorithmic complexity concretely. The program therefore embeds
+The goal of the project is to experience algorithmic complexity concretely. The program therefore embeds
 **four strategies**, selectable with a flag, plus an **adaptive** mode that measures how disordered the input is
 and chooses a method accordingly:
 
@@ -76,7 +76,7 @@ disorder = (number of pairs i < j with a[i] > a[j]) / (n·(n-1)/2)
 ```
 
 It is 0 for a sorted list and 1 for a reversed one (a normalised inversion count). A random list has a disorder of about 0.5.
-Computing it costs O(n²) CPU time but zero push_swap operations, which is the cost model of the activity.
+Computing it costs O(n²) CPU time but zero push_swap operations, which is the cost model of the project.
 
 ### Simple strategy: selection sort, O(n²)
 
