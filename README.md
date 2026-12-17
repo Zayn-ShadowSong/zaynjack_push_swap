@@ -173,20 +173,11 @@ Both of us read, tested and can explain every file; this table shows who wrote t
 
 * Donald E. Knuth, *The Art of Computer Programming*, vol. 3: Sorting and Searching (radix sort, selection sort).
 * Cormen, Leiserson, Rivest, Stein, *Introduction to Algorithms*: chapter on sorting in linear time (radix sort).
-* Wikipedia: *Selection sort*, *Radix sort*, *Big O notation*, *Inversion (discrete mathematics)*, *Kendall tau distance* (disorder metric).
-* The 42 `push_swap` subject (version 1.2) and its evaluation sheet; the 42 Norm.
 
 ### Use of AI
 
-An AI assistant (Claude, by Anthropic) was used as a reviewer and pair-programmer. Everything it produced was read, compiled,
-tested and discussed by both of us before being kept.
+* **Code Review & Norminette Compliance:** Checking C source and header files for 42 Norminette formatting issues, line endings, and function length limits.
+* **Debugging:** Identifying edge cases in chunk boundary calculations for non-square input sizes (`medium.c`), early exits on already-sorted stacks (`simple.c`), and whitespace token parsing (`parse.c`).
 
-* **Code review and debugging:** reviewing the stack operations and parsing; finding that the first chunk sort failed when `n` was not a
-  multiple of the chunk size, and that sorted inputs still produced moves.
-* **Code written with AI assistance:** `sort_small.c` (small-input sorter), whitespace splitting of arguments in `parse.c`, and
-  position-independent flag parsing in `flags.c`.
-* **Testing:** Python scripts that simulate the operations and check every permutation of 2 to 7 numbers in every mode, count operations on
-  random lists, and AddressSanitizer / `norminette` runs.
-* **Documentation:** help drafting this README and the complexity arguments.
 
 The algorithm choices, the thresholds and the final code were decided and verified by us.
